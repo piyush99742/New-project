@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Recipe Portal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      background: linear-gradient(-45deg, #ff416c, #ff4b2b, #1fa2ff, #12d8fa);
+      background-size: 400% 400%;
+      animation: bgMove 12s ease infinite;
+      padding: 20px;
+      text-align: center;
+    }
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Logo Animation */
+    #logo {
+      width: 180px;
+      border-radius: 50%;
+      margin: 40px auto;
+      animation: rotateLogo 2s linear;
+    }
+    @keyframes rotateLogo {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Menu */
+    #menu {
+      display: none;
+      margin-top: 30px;
+    }
+    #menu a {
+      display: inline-block;
+      margin: 10px;
+      padding: 10px 20px;
+      background: rgba(0,0,0,0.4);
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    #menu a:hover { background: rgba(0,0,0,0.6); }
+
+    h1 {
+      color: #fff;
+      margin: 30px 0 20px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .search-container { margin-bottom: 30px; }
+    .search-container input {
+      padding: 10px; width: 250px; border: none; border-radius: 6px;
+    }
+    .search-container button {
+      padding: 10px 15px; margin-left: 5px;
+      background: #ff7043; color: white; border: none; border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .recipe-card {
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+      text-align: left;
+    }
+    .recipe-card img {
+      width: 100%; border-radius: 16px; margin-bottom: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    .recipe-card h2 { color: #fff; text-align: center; margin-bottom: 10px; }
+    .recipe-card h3 { color: #ffebcd; margin: 10px 0; }
+    .recipe-card ul { list-style: none; padding: 0; margin: 10px 0; color: #fff; }
+    .recipe-card li { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.2); }
+
+    .taste-box { text-align: right; margin-top: 10px; }
+    .taste-box p { margin: 0; font-weight: bold; color: #fff; }
+    .taste-box a {
+      margin-top: 8px; display: inline-block;
+      background: #ff7043; color: white; padding: 8px 12px;
+      text-decoration: none; border-radius: 6px;
+    }
+
+    footer { text-align: center; margin-top: 40px; font-size: 12px; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- Logo -->
+  <img id="logo" src="paneertikka.jpg" alt="Paneer Tikka Logo">
+
+  <!-- Menu -->
+  <div id="menu">
+    <a href="#">Home</a>
+    <a href="#">Recipes</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </div>
+
+  <script>
+    const logo = document.getElementById("logo");
+    const menu = document.getElementById("menu");
+    logo.addEventListener("animationend", () => { menu.style.display = "block"; });
+  </script>
+
+  <h1>📒 ONLINE RECIPE PORTAL</h1>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search recipes...">
+    <button onclick="searchRecipe()">Search</button>
+  </div>
+
+  <!-- 10 Recipe Cards -->
+  <div class="recipe-card"><h2>Veggie Omelette Wrap</h2><img src="veg omellete.jpg"><h3>Ingredients</h3><ul><li>2 eggs</li><li>1 onion</li><li>1 tomato</li><li>½ capsicum</li><li>Salt</li><li>Pepper</li><li>1 tortilla</li></ul><div class="taste-box"><p>Want to taste different</p><a href="#">Click Here</a></div></div>
+
+  <div class="recipe-card"><h2>One-Pot Pasta</h2><img src="onepotpasta.jpg"><h3>Ingredients</h3><ul><li>200g pasta</li><li>2 garlic cloves</li><li>2 tomatoes</li><li>1 tbsp olive oil</li><li>1 tsp oregano</li><li>Salt</li><li>Cheese (optional)</li></ul><div class="taste-box"><p>Want to taste different</p><a href="#">Click Here</a></div></div>
+
+  <div class="recipe-card"><h2>Masala Maggi Upgrade</h2><img src="masalamaggi.jpg"><h3>Ingredients</h3><ul><li>1 packet Maggi</li><li>1 onion</li><li>1 tomato</li><li>½ cup mixed veggies</li><li>1 tsp chili flakes</li><li>1 slice cheese</li></ul><div class="taste-box"><p>Want to taste different</p><a href="#">Click Here</a></div></div>
+
+  <div class="recipe-card"><h2>Fruit Yogurt Parfait</h2><img src="fruitparfait.jpg"><h3>Ingredients</h3><ul><li>1 cup yogurt</li><li>½ cup granola</li><li>½ cup mixed fruits</li><li>1 tsp honey</li></ul><div class="taste-box"><p>Want to taste different</p><a href="#">Click Here</a></div></div>
+
+  <div class="recipe-card"><h2>Paneer Tikka Skewers</h2><img src="paneertikka.jpg"><h3>Ingredients</h3><ul><li>200g paneer</li><li>½ cup yogurt</li><li>1 tbsp ginger-garlic paste</li><li>1 tsp red chili powder</li><li>1 tsp turmeric</li><li>1 tsp garam masala</li><li>1 tbsp lemon juice</li><li>Salt</li><li>Capsicum & onion cubes</li></ul><div class="taste-box"><p>Want to taste different</p><a href="#">Click Here</a></div></div>
+
+  <div class="recipe-card"><h2>Mini Veggie Pizza</h2><img src="minipizza.jpg"><h3>Ingredients</h3><ul><li>4 bread slices</li><li>4 tbsp pizza sauce</li><li>½ cup mozzarella</li><li>½ cup mixed veggies</li><li>1 tsp oregano</li><li>1 tsp chili flakes</li></ul><div class="taste-box"><p>Want to taste different</p><a href="#">Click Here</a></div></div>
+
+  <div class="recipe-card"><h2>Chickpea Salad Bowl</h2><img src="chickpeasalad.jpg"><h3>Ingredients</h3><ul><li>1 cup chickpeas</li><li>1 cucumber</li><li>1 tomato</li><li>1 onion</li><li>1 tbsp lemon juice</li><li>1 tsp chaat masala</li><li>Salt</li><li>Coriander leaves</li></ul><div class="taste-box"><p>Want to taste different</
